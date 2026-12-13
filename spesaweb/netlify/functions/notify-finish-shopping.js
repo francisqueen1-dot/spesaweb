@@ -29,7 +29,10 @@ exports.handler = async function (event, context) {
         }
 
         console.log("Destinatari estratti:", recipients);
-
+        // FILTRO TEMPORANEO PER IL TEST: lascia solo l'email del tuo account Resend
+        const testRecipients = recipients.filter(email => email === "francisqueen1@gmail.com");
+        console.log("Destinatari filtrati per il test:", testRecipients);
+        
         if (recipients.length === 0) {
             return { statusCode: 200, body: JSON.stringify({ message: "Nessun destinatario trovato." }) };
         }
